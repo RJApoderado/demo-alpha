@@ -1,0 +1,1026 @@
+/* ──────────────── Google Fonts ──────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nixie+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap');
+
+/* ──────────────── Reset ──────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ──────────────── Variables ──────────────── */
+:root {
+
+/* ──────────────── Colors ──────────────── */
+  /* Brand Accents */
+  --color-accent: #932F67;         /* Deep rose plum */
+  --color-accent-hover: #D92C54;   /* Vibrant berry pink */
+  --color-accent-muted: #5D688A;   /* Muted indigo-gray */
+  --color-accent-deep: #44444E;    /* Slate violet-gray */
+
+  /* Neutrals */
+  --color-bg-topbar: #FFEEDA;      /* Soft champagne */
+  --color-bg-panel: #999999;       /* Medium gray */
+  --color-bg-dropdown: #000000;    /* Pure black */
+  --color-bg-container: #121212;        /* Dark charcoal */
+
+  /* Text */
+  --color-text-dark: #333333;      /* Rich charcoal */
+  --color-text-light: #FFFFFF;     /* Pure white */
+
+  /* Font Sizes */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-xxl: 2rem;
+
+  /* Font Families */
+  --font-helvetica-neue: 'Helvetica Neue', Arial, sans-serif;
+  --font-poiret-one: 'Poiret One', sans-serif;
+  --font-nixie-one: 'Nixie One', system-ui;
+  --font-roboto-flex: 'Roboto Flex', sans-serif;
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+}
+
+/* ──────────────── Base / Typography ──────────────── */
+body {
+  font-family: 'Helvetica Neue', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: var(--fs-md);
+  color: var(--color-text-dark);
+  background: var(--color-text-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a:focus,
+button:focus {
+  outline: 2px solid rgba(16, 85, 201, 0.12);
+  outline-offset: 2px;
+}
+
+/* ───── Reusable Button Base ───── */
+.btn-pill {
+  display: inline-block;
+  padding: 0.75rem 2.25rem;
+  font-size: var(--fs-md);
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  text-decoration: none;
+  border-radius: 2rem;
+  letter-spacing: -0.05em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+.btn-pill:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ──────────────── Topbar ──────────────── */
+.topbar {
+  background-color: var(--color-bg-topbar);
+  padding: 0.5rem 1rem;
+  font-size: var(--fs-sm);
+  color: var(--color-text-dark);
+  position: relative;
+}
+.topbar-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.close-ad {
+  padding: 0 0.1rem;
+  font-size: var(--fs-lg);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  position: absolute;
+  top: 0.2rem;
+  right: 1rem;
+}
+
+/* ──────────────── Navbar ──────────────── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2rem;
+  background-color: var(--color-text-light);
+  box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo {
+  font-family: var(--font-poiret-one);
+  font-size: var(--fs-xxl);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-dark);
+  letter-spacing: -0.05em;
+  margin-left: 2.5rem;
+}
+
+/* ──────────────── Hamburger ──────────────── */
+.hamburger {
+  position: absolute;
+  top: 2rem;
+  right: 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 2rem;
+  height: 1.6rem;
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 0.1875rem;
+  background-color: var(--color-accent);
+  border-radius: 0.125rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(0.5rem, 0.5rem);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(0.5rem, -0.5rem);
+}
+
+/* ──────────────── Dropdown Container ──────────────── */
+.nav-dropdown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  background-color: var(--color-bg-dropdown);
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  transition: height 0.4s ease, clip-path 0.4s ease;
+  z-index: 999;
+}
+.nav-dropdown.active {
+  height: 36rem;
+}
+
+/* ──────────────── Dropdown Tabs ──────────────── */
+.nav-top {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0 0 0;
+}
+.nav-list {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+.nav-list a {
+  display: inline-block;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-helvetica-neue);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  border-radius: 0.25rem;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav-list a:hover,
+.nav-list a:focus {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-accent-hover);
+  outline: none;
+}
+.nav-list a.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-text-light);
+  font-weight: var(--fw-semibold);
+}
+
+/* ──────────────── Dropdown Panels ──────────────── */
+.nav-wrapper {
+  display: flex;
+  gap: 2rem;
+  padding: 2.5rem 4rem;
+  height: calc(100% - 48px);
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+.nav-content,
+.nav-options {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Left Panel */
+.nav-content {
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-text-light);
+  font-size: var(--fs-md);
+}
+.nav-image {
+  display: block;
+  width: 100%;
+  height: 315px;
+  object-fit: cover;
+  margin-bottom: 0;
+}
+.nav-content-footer {
+  font-size: var(--fs-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* Right Panel */
+.nav-options {
+  padding: 1rem;
+}
+.nav-options-header {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+.nav-links-title {
+  font-family: var(--font-roboto-flex);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  color: var(--color-accent-muted);
+  letter-spacing: -0.05em;
+}
+.nav-title-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-light);
+  letter-spacing: -0.05em;
+}
+.nav-brand-link {
+  font-family: var(--font-poiret-one);
+  font-size: var(--fs-xxl);
+  color: var(--color-accent-hover);
+  text-decoration: none;
+  font-weight: var(--fw-medium);
+  padding: 0;
+  letter-spacing: -0.05em;
+  margin-bottom: 0.75rem;
+  border-radius: 0.25rem;
+  transition: background 0.3s ease;
+}
+.nav-brand-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-light);
+}
+.nav-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-text-light);
+  margin-bottom: 1rem;
+}
+.nav-options-content {
+  padding: 1rem;
+  display: flex;
+  gap: 9rem;
+  align-items: flex-start;
+}
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.nav-links a {
+  font-family: var(--font-roboto-flex);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-light);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  letter-spacing: -0.05em;
+}
+.nav-links a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ──────────────── Social Icons ──────────────── */
+.nav-social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 0 1rem;
+}
+.social-icon {
+  font-size: 1.25rem;
+  color: var(--color-accent-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.social-icon:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ──────────────── Footer ──────────────── */
+footer {
+  width: 100%;
+  background-color: var(--color-bg-topbar);
+  color: var(--color-accent-deep);
+}
+.footer-bar {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rem 2rem;
+  box-sizing: border-box;
+}
+
+/* ───── Top Section Layout ───── */
+.footer-top {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+.footer-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5rem;
+  max-width: 1200px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Newsletter Block */
+.footer-news {
+  flex: 1 1 20rem;
+  max-width: 25rem;
+}
+.footer-news p {
+  color: var(--color-text-dark);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: 1.25rem;
+}
+.footer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.footer-input {
+  padding: 0.65rem 1rem;
+  font-size: var(--fs-md);
+  background-color: transparent;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  border-radius: 0.25rem;
+  color: var(--color-text-dark);
+  letter-spacing: -0.05em;
+  outline: none;
+}
+.footer-button {
+  width: fit-content;
+  align-self: start;
+  border: none;
+  box-shadow: none;
+}
+.footer-button:hover {
+  cursor: pointer;
+}
+
+/* ───── Mid Section Layout ───── */
+.footer-options-content {
+  display: flex;
+  gap: 8rem;
+  flex: 2 1 40rem;
+  flex-wrap: wrap;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.footer-links-title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  margin-bottom: 0;
+  letter-spacing: -0.05em;
+}
+.footer-news p {
+  font-family: var(--font-roboto-flex);
+  margin-top: 2rem;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.05em;
+}
+.footer-links a {
+  font-family: var(--font-roboto-flex);
+  font-size: var(--fs-xl);
+  color: var(--color-text-dark);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  letter-spacing: -0.05em;
+}
+.footer-links a:hover {
+  color: var(--color-accent-hover);
+}
+.footer-mid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30rem;
+  padding: 2rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ───── Legal Links ───── */
+.footer-legal {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-legal a {
+  font-size: var(--fs-sm);
+  color: var(--color-accent-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  letter-spacing: -0.05em;
+}
+.footer-legal a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ───── Social Icons ───── */
+.footer-social {
+  display: flex;
+  gap: 1.5rem;
+}
+.footer-social a {
+  font-size: 1.25rem;
+  color: var(--color-accent-muted);
+  transition: color 0.3s ease;
+}
+.footer-social a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ───── Hero Section ───── */
+.hero-video {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 7.5vw;
+  padding-right: 5vw;
+  background: rgba(0, 0, 0, 0.4);
+}
+.hero-text {
+  max-width: 600px;
+  color: var(--color-text-light);
+}
+.hero-title {
+  font-family: var(--font-nixie-one);
+  line-height: 1.6;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: var(--fw-bold);
+  margin-bottom: 0;
+}
+.hero-description {
+  font-size: var(--fs-md);
+  font-style: italic;
+  margin-bottom: 2rem;
+  line-height: 1.8rem;
+}
+
+/* ───── Signature Collection Section ───── */
+.signature-collection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  background-color: var(--color-bg-dropdown);
+  color: var(--color-text-light);
+}
+.collection-image {
+  flex: 1 1 40rem;
+  text-align: center;
+}
+.collection-image img {
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+.collection-content {
+  flex: 1 1 40rem;
+  max-width: 600px;
+  padding-left: 2rem;
+}
+.collection-title {
+  font-family: var(--font-nixie-one);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: var(--fw-bold);
+  margin-bottom: 1rem;
+}
+.collection-description {
+  font-size: var(--fs-md);
+  margin-bottom: 2rem;
+  font-style: italic;
+  line-height: 1.8rem;
+}
+
+/* ───── Fragrance Notes Section ───── */
+.fragrance-notes {
+  padding: 2rem 5vw;
+  background-color: var(--color-bg-dropdown);
+  color: var(--color-text-light);
+  text-align: center;
+}
+.notes-title {
+  font-family: var(--font-nixie-one);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: var(--fw-bold);
+  margin-bottom: 2rem;
+}
+.notes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+.note-card {
+  flex: 1 1 300px;
+  max-width: 320px;
+  background-color: var(--color-bg-container);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 1rem rgba(255, 255, 255, 0.05);
+}
+.note-type {
+  font-family: var(--font-nixie-one);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  margin-bottom: 1rem;
+}
+.note-description {
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+.note-icon {
+  font-size: 2.5rem;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+/* ───── Brand Story Section ───── */
+.brand-story.compact-layout {
+  padding: 4rem 5vw;
+  background-color: var(--color-bg-dropdown);
+  color: var(--color-text-light);
+}
+.story-wrapper {
+  background-color: var(--color-bg-container);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.05);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.story-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.story-text-block {
+  flex: 1;
+  padding-right: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.story-title {
+  font-size: clamp(2rem, 5vw, 3rem);;
+  font-family: var(--font-nixie-one);
+  margin-bottom: 1rem;
+  line-height: 4rem;
+}
+.story-text {
+  font-size: var(--fs-md);
+  font-style: italic;
+  margin-bottom: 2rem;
+  line-height: 1.8rem;
+}
+.story-image-block {
+  flex: 1;
+  max-width: 350px;
+}
+.story-image-block img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+/* ───── Fragrance Craft Section ───── */
+.fragrance-craft.compact-layout {
+  padding: 0 5vw;
+  background-color: var(--color-bg-dropdown);
+  color: var(--color-text-light);
+}
+.craft-wrapper {
+  background-color: var(--color-bg-container);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.05);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.craft-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.craft-image-block {
+  flex: 1;
+  max-width: 350px;
+}
+.craft-image-block img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+.craft-text-block {
+  flex: 1;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  max-width: 500px;
+}
+.craft-title {
+  font-family: var(--font-nixie-one);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+.craft-description {
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+/* ───── Signature Showcase Section ───── */
+.signature-showcase {
+  padding: 4rem 5vw;
+  background-color: var(--color-bg-dropdown);
+  color: var(--color-text-light);
+  text-align: center;
+}
+.showcase-title {
+  font-family: var(--font-nixie-one);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 2rem;
+  font-weight: var(--fw-bold);
+}
+.showcase-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: center;
+}
+.showcase-card {
+  flex: 1 1 300px;
+  max-width: 320px;
+  background-color: var(--color-bg-container);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 2rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+.card-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.card-name {
+  font-family: var(--font-nixie-one);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  margin-bottom: 0.5rem;
+}
+.card-notes {
+  font-size: var(--fs-sm);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+/* ───── Bottom Section: Branding ───── */
+.footer-botm {
+  position: relative;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 190px;
+  z-index: 998;
+  background-color: transparent;
+}
+.footer-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 768px) {
+  /* ───── Topbar ───── */
+  .topbar {
+    font-size: var(--fs-xs);
+    padding: 0.5rem;
+  }
+  .topbar-content {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .close-ad {
+    font-size: var(--fs-md);
+    top: 0.25rem;
+    right: 0.5rem;
+  }
+
+  /* ───── Navbar ───── */
+  .navbar {
+    flex-direction: row;
+    padding: 1.5rem 1rem;
+  }
+  .logo {
+    font-size: var(--fs-xl);
+    margin-left: 0;
+  }
+  .hamburger {
+    top: 1.5rem;
+    right: 1rem;
+  }
+
+  /* ───── Dropdown Container ───── */
+  .nav-dropdown.active {
+    height: auto;
+    clip-path: none;
+    overflow-y: auto;
+    padding-bottom: 2rem;
+  }
+  .nav-top {
+    padding: 2rem 1rem 0;
+    justify-content: flex-start;
+  }
+  .nav-list {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .nav-list a {
+    font-size: var(--fs-xs);
+    padding: 0.4rem 0.6rem;
+    width: 100%;
+  }
+
+  /* ───── Dropdown Panels ───── */
+  .nav-wrapper {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 1rem;
+    height: auto;
+  }
+  .nav-content-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: var(--fs-md);
+  }
+  .nav-image {
+    height: 200px;
+  }
+  .nav-options-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .nav-brand-link {
+    font-size: var(--fs-xl);
+  }
+  .nav-title-name {
+    font-size: var(--fs-sm);
+  }
+  .nav-options-content {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0;
+  }
+  .nav-links-title {
+    font-size: var(--fs-lg);
+  }
+  .nav-links a {
+    font-size: var(--fs-sm);
+  }
+  .nav-social {
+    justify-content: flex-start;
+    padding: 0;
+    margin-top: 1.5rem;
+  }
+  .social-icon {
+    font-size: 1rem;
+  }
+
+  /* ───── Brand Story Section ───── */
+  .brand-story.compact-layout {
+    padding: 3rem 1rem;
+  }
+  .story-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .story-text-block {
+    padding: 0;
+  }
+  .story-title {
+    font-size: var(--fs-xl);
+    line-height: 2.5rem;
+  }
+  .story-text {
+    font-size: var(--fs-sm);
+    line-height: 1.6rem;
+  }
+  .story-image-block {
+    max-width: 100%;
+  }
+
+  /* ───── Signature Collection Section ───── */
+  .collection-button {
+    margin-left: 22%;
+  }
+
+  /* ───── Fragrance Craft Section ───── */
+  .fragrance-craft.compact-layout {
+    padding: 3rem 1rem;
+  }
+  .craft-container {
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+  .craft-text-block {
+    max-width: 100%;
+    padding: 0;
+  }
+  .craft-title {
+    font-size: var(--fs-xl);
+    line-height: 2.5rem;
+  }
+  .craft-description {
+    font-size: var(--fs-sm);
+    line-height: 1.6rem;
+  }
+  .craft-image-block {
+    max-width: 100%;
+  }
+
+  /* ──────────────── Footer ──────────────── */
+  footer {
+    padding: 2rem 1rem;
+  }
+  .footer-bar {
+    padding: 2rem 1rem;
+    min-height: auto;
+  }
+
+  /* ───── Top Section ───── */
+  .footer-top {
+    padding: 2rem 0;
+  }
+  .footer-options {
+    flex-direction: column;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+  .footer-news {
+    max-width: 100%;
+  }
+  .footer-news p {
+    font-size: var(--fs-md);
+  }
+  .footer-form {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer-input {
+    font-size: var(--fs-sm);
+    padding: 0.5rem 0.75rem;
+  }
+  .footer-button {
+    font-size: var(--fs-sm);
+    padding: 0.5rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+  .footer-options-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .footer-links-title {
+    font-size: var(--fs-sm);
+  }
+  .footer-links a {
+    font-size: var(--fs-sm);
+  }
+
+  /* ───── Mid Section ───── */
+  .footer-mid {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+  .footer-legal {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer-legal a {
+    font-size: var(--fs-xs);
+  }
+  .footer-social {
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+  .footer-social a {
+    font-size: 1rem;
+  }
+
+  /* ───── Signature Showcase Section ───── */
+  .card-image {
+    display: none;
+  }
+
+  /* ───── Bottom Section ───── */
+  .footer-botm {
+    display: none;
+    height: 120px;
+  }
+  .footer-banner {
+    object-fit: cover;
+  }
+}
